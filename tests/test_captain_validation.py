@@ -137,9 +137,9 @@ def test_exact_gw_candidate_and_immutability():
     validator, repo, source, _, handoff = build()
     candidate = validator.validate(KEY, handoff)
     expected = (
-        "🧢 CAPTAIN PICKS 🧢\n\n#GW5 Projected Points:\n\n"
+        "#GW5 | Captaincy | xPts\n\n"
         "🥇 João v BB (H) - 9.90\n🥈 Second v BB (H) - 9.80\n🥉 Third v BB (H) - 9.70\n\n"
-        "Differential:\n\n🐴 Fourth v BB (H) - 9.60\n\nGood luck!\n\n#FPL #FPLCommunity"
+        "🐴 Fourth v BB (H) - 9.60\n\n#FPL #FPLCommunity"
     )
     assert candidate.tweet == expected
     assert candidate.weighted_length == validation.x_weighted_text_length(expected)

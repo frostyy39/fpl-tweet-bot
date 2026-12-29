@@ -35,12 +35,7 @@ def render_captain_tweet(
 ) -> str:
     if not EVENT_CODE_PATTERN.fullmatch(event_code):
         raise CaptainRenderingError("Captain event code is invalid")
-    lines = [
-        "🧢 CAPTAIN PICKS 🧢",
-        "",
-        f"#{event_code} Projected Points:",
-        "",
-    ]
+    lines = [f"#{event_code} | Captaincy | xPts", ""]
     lines.extend(
         _selection_line(medal, selection)
         for medal, selection in zip(MEDALS, top_three, strict=True)
@@ -48,11 +43,7 @@ def render_captain_tweet(
     lines.extend(
         [
             "",
-            "Differential:",
-            "",
             _selection_line("🐴", differential),
-            "",
-            "Good luck!",
             "",
             "#FPL #FPLCommunity",
         ]

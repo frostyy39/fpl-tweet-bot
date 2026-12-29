@@ -84,4 +84,4 @@ def test_local_dry_run_uses_live_boundaries_and_prints_auditable_result(tmp_path
     assert "ID=1; name=Official 1; projection=10.00; fixtures=T2 (H)" in output
     assert "official ownership=9.99%" in output
     assert "Captain target UTC: 2026-09-12T10:30:00+00:00" in output
-    assert "Rendered tweet:\n🧢 CAPTAIN PICKS 🧢" in output
+    assert "Rendered tweet:\n#GW4 | Captaincy | xPts" in output

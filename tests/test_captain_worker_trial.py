@@ -58,7 +58,7 @@ def test_utf8_complete_audit_and_no_second_acquisition(tmp_path, trial, monkeypa
     assert worker.run_trial(tmp_path / "profile", output, "trial-user") == 0
     raw = (output / "audit.json").read_bytes()
     payload = json.loads(raw.decode("utf-8"))
-    assert "🧢 CAPTAIN PICKS 🧢" in payload["tweet"]
+    assert payload["tweet"].startswith("#GW4 | Captaincy | xPts\n\n🥇 ")
     assert b"\xef\xbb\xbf" not in raw
     assert payload["top_three"][0]["source_row_ordinal"] == 2
     assert payload["top_three"][0]["official_ownership"] == "40.0"

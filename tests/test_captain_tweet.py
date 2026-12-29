@@ -56,14 +56,11 @@ def test_exact_canonical_gw_tweet_and_home_away_fixture_case() -> None:
     rendered = render_captain_tweet("GW4", top_three, differential)
 
     assert rendered == (
-        "🧢 CAPTAIN PICKS 🧢\n\n"
-        "#GW4 Projected Points:\n\n"
+        "#GW4 | Captaincy | xPts\n\n"
         "🥇 Haaland v BUR (H) - 7.47\n"
         "🥈 Salah v ful (a) - 6.20\n"
         "🥉 Saka v CHE (H) - 6.00\n\n"
-        "Differential:\n\n"
         "🐴 Wood v tot (a) - 5.60\n\n"
-        "Good luck!\n\n"
         "#FPL #FPLCommunity"
     )
     assert x_weighted_text_length(rendered) <= X_POST_WEIGHTED_LIMIT
@@ -92,11 +89,11 @@ def test_renderer_reuses_every_supported_event_code(event_code: str) -> None:
         selection(3, "Three", "6", ("CCC", True)),
     )
 
-    assert f"#{event_code} Projected Points:" in render_captain_tweet(
+    assert render_captain_tweet(
         event_code,
         top_three,
         selection(4, "Four", "5", ("DDD", True)),
-    )
+    ).startswith(f"#{event_code} | Captaincy | xPts\n\n")
 
 
 def test_over_limit_tweet_fails_without_dropping_content() -> None:

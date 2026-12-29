@@ -583,6 +583,27 @@ This worker change is not installed by editing the repository. Evidence, limits,
 fields and the separately authorized deployment/rehearsal procedure are documented in
 [Captain upcoming-GW sorting](docs/captain-upcoming-gw-sort.md).
 
+### January Captaincy publishing format
+
+For the January Captaincy format, the original post starts with `#{EVENT_CODE} | Captaincy | xPts`,
+then shows the three ranked picks, the 🐴 differential on its own, and `#FPL #FPLCommunity`.
+Blank lines separate the header, ranking, differential and hashtags. Each pick keeps the existing
+home/away notation and two decimal places.
+
+The approved follow-up is a native quote of the original Captaincy post, about 30 minutes after
+successful publication and strictly before the official FPL deadline. Randomly choose one of the
+following questions, excluding any used in the previous two gameweeks. Use the question alone.
+
+- Who are you captaining this week? 🧢
+- Who gets your armband this week? 🧢
+- Who’s your captain this week? 🧢
+- Where’s your armband going this week? 🧢
+- Who are you trusting with the armband? 🧢
+- Who’s your captaincy pick this week? 🧢
+- Who are you giving the armband to this week? 🧢
+
+The follow-up is manual while the [X API requires Enterprise for native quote posts](https://docs.x.com/x-api/posts/create-post).
+
 ### Disabled Captain publisher
 
 The Captain publisher is a separate private Cloud Run application, hard-bound to FPLBotTest user
